@@ -2,5 +2,5 @@
 * [Introduction](Introduction)
 * [Installation](Installation)
   * [Download](Installation#Download)
-  * [Build](Installation#Build) (Optional)
+  * [Build](Installation#Build (optional for developers)) (Optional)
 * [Design](Design) (For developers)
