@@ -19,3 +19,15 @@
 ---
 
 Alternatively you could download the package manually via the nuget CLI or via the [latest version](https://github.com/BardoBard/BardCore/pkgs/nuget/BardCore/latest) of the nuget file.
+
+## Build (optional for developers)
+
+To clone with submodules (docs)
+```bash
+git clone --recursive -j8 --branch "master" https://github.com/BardoBard/bardcore.git "BardCore"
+```
+
+To update submodules
+```bash
+git submodule update --remote --merge
+```
