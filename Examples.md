@@ -1,6 +1,6 @@
 Here follow examples of the BardCore library.
 
-## Step by step
+---
 
 Include the header file you need
 
