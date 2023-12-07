@@ -1,3 +1,7 @@
+Thank you for checking out this library!
+
+---
+
 * [Home](Home)
 * [Introduction](Introduction)
 * [Installation](Installation)
