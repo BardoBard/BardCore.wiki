@@ -1,0 +1,138 @@
+Here follow examples of the BardCore library.
+
+## Step by step
+
+Include the header file you need
+
+```c++
+#include <iostream>
+
+#include <BardCore/vector3d.h>
+```
+
+This will allow you to use the vector3 class.
+
+```c++
+constexpr bardcore::vector3d v1(1, 2, 3);
+constexpr bardcore::vector3d v2(4, 5, 6);
+constexpr bardcore::vector3d v3 = v1 + v2;
+
+std::cout << "new point: " << v3 << std::endl;
+```
+
+This will print out the vector (5, 7, 9) to the console.
+
+***Note that most operations are constexpr, so the compiler will do the work at compile time.***
+
+---
+
+You can do many more operations on vectors, such as dot
+product, cross product, normalisation, etc.
+
+```c++
+#include <BardCore/vector3d.h>
+
+constexpr bardcore::vector3d v1(1, 2, 3);
+constexpr bardcore::vector3d v2(4, 5, 6);
+
+std::cout << "length: " << v1.length() << std::endl;
+std::cout << "cross: " << v1.cross(v2) << std::endl;
+std::cout << "normalize: " << v1.normalize() << std::endl;
+
+std::cout << "dot: " << v1.dot(v2) << std::endl;
+std::cout << "angle: " << v1.angle(v2) << std::endl;
+```
+
+---
+
+You can also do operations on points.
+
+```c++
+#include <BardCore/point3d.h>
+
+constexpr bardcore::point3d p1(1, 2, 3);
+constexpr bardcore::point3d p2(4, 5, 6);
+
+std::cout << "distance: " << p1.distance(p2) << std::endl;
+std::cout << "distance_squared: " << p1.distance_squared(p2) << std::endl;
+std::cout << "center: " << p1.center(p2) << std::endl;
+std::cout << "vector: " << p1.get_vector(p2) << std::endl;
+```
+
+---
+
+You're also able to add vectors to points, and points to vectors. This is useful for moving points around in space.
+
+```c++
+#include <BardCore/vector3d.h>
+#include <BardCore/point3d.h>
+
+constexpr bardcore::vector3d v1(1, 2, 3);
+constexpr bardcore::point3d p1(4, 5, 6);
+std::cout << "new point: "<< p1 + v1 << std::endl;
+```
+
+This will print out the point (5, 7, 9) to the console, which is the same as adding two points, but the vector is a
+direction, not a position.
+
+---
+
+If you'd like to rotate a 3D object around an axis, you can use the quaternion class.
+
+```c++
+#include "BardCore/math/imaginary/quaternion.h"
+#include <BardCore/point3d.h>
+#include <BardCore/vector3d.h>
+
+constexpr bardcore::point3d p1(1, 2, 3);
+constexpr bardcore::vector3d v1(4, 5, 6);
+
+const bardcore::point3d rotated_point = bardcore::quaternion::rotate( p1, v1, 90.f );
+
+std::cout << "rotated point: " << rotated_point << std::endl;
+```
+
+Here we rotate the point (1, 2, 3) around a vector (4, 5, 6) by 90 degrees.
+
+---
+
+We can also mirror a 3D object around a vector.
+
+```c++
+#include "BardCore/math/imaginary/quaternion.h"
+#include <BardCore/point3d.h>
+#include <BardCore/vector3d.h>
+
+constexpr bardcore::point3d p1(1, 2, 3);
+constexpr bardcore::vector3d v1(4, 5, 6);
+
+const bardcore::point3d mirrored_point = bardcore::quaternion::mirror( p1, v1 );
+
+std::cout << "mirrored point: " << mirrored_point << std::endl;
+```
+
+Here we mirror the point (1, 2, 3) around a vector (4, 5, 6).
+
+---
+
+You might encounter exceptions when using the library. These are thrown when you try to do something that is undefined.
+
+```c++
+#include "BardCore/math/imaginary/quaternion.h"
+#include <BardCore/point3d.h>
+#include <BardCore/vector3d.h>
+
+try
+{
+    constexpr bardcore::point3d p1(1, 2, 3);
+    constexpr bardcore::vector3d v1(0, 0, 0);
+
+    const bardcore::point3d mirrored_point = bardcore::quaternion::mirror( p1, v1 ); // will throw exception
+
+    std::cout << "mirrored point: " << mirrored_point << std::endl; // code will never reach here
+}
+catch (const exceptions::bard_exception& e)
+{
+    std::cout << "exception: " << e.what() << std::endl;
+}
+```
