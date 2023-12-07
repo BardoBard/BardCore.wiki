@@ -22,7 +22,9 @@
 
 Alternatively you could download the package manually via the nuget CLI or via the [latest version](https://github.com/BardoBard/BardCore/pkgs/nuget/BardCore/latest) of the nuget file.
 
-## Build (optional for developers)
+## Build
+
+**This is optional for developers**
 
 To clone with submodules (docs)
 ```bash
