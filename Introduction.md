@@ -1,4 +1,4 @@
-BardCore is a math library that is primarily designed for use in raytracing applications. It includes vectors, points, quaternion rotation and some useful math functions.
+BardCore is a math library that is primarily designed for use in raytracing applications. It includes vectors, points, rays, quaternion rotation and some useful math functions.
 
 It'll be used by students to learn about raytracing and OOP design, without most of the complex math that is usually involved.
 
