@@ -133,7 +133,6 @@ constexpr bardcore::ray ray(p1, v1, distance);
 
 std::cout << "ray: " << ray << std::endl;
 
-//point returns an optional, so we need to check if it has a value
 std::cout << "distance: " << ray.get_distance() << std::endl;
 std::cout << "direction: " << ray.get_direction() << std::endl;
 std::cout << "position: " << ray.get_position() << std::endl;
@@ -141,7 +140,9 @@ std::cout << "position: " << ray.get_position() << std::endl;
 std::cout << "within_range length(5): " << ray.within_range(5) << std::endl;
 std::cout << "within_range point(1,2,3): " << ray.within_range({1,2,3}) << std::endl;
 
-std::cout << "point (distance 5 from position): " << ray.get_point(5).value() << std::endl;
+
+//point returns a unique_ptr which is able to be nullptr if the point is out of range
+std::cout << "point (distance 5 from position): " << *ray.get_point(5) << std::endl;
 ```
 
 ---
