@@ -40,7 +40,10 @@ std::cout << "cross: " << v1.cross(v2) << std::endl;
 std::cout << "normalize: " << v1.normalize() << std::endl;
 
 std::cout << "dot: " << v1.dot(v2) << std::endl;
-std::cout << "angle: " << v1.angle(v2) << std::endl;
+
+std::cout << "angle_dot: " << v1.angle_dot(v2) << std::endl;
+std::cout << "angle_degrees: " << v1.angle_degrees(v2) << std::endl;
+std::cout << "angle_radians: " << v1.angle_radians(v2) << std::endl;
 ```
 
 ---
@@ -112,6 +115,34 @@ std::cout << "mirrored point: " << mirrored_point << std::endl;
 ```
 
 Here we mirror the point (1, 2, 3) around a vector (4, 5, 6).
+
+---
+
+A ray is a line that has a direction, distance and a position. We can use the ray class to do some useful calculations.
+
+```c++
+#include <BardCore/ray.h>
+#include <BardCore/point3d.h>
+#include <BardCore/vector3d.h>
+
+constexpr bardcore::point3d p1(1, 2, 3);
+constexpr bardcore::vector3d v1(4, 5, 6);
+constexpr float distance = 10.f;
+
+constexpr bardcore::ray ray(p1, v1, distance);
+
+std::cout << "ray: " << ray << std::endl;
+
+//point returns an optional, so we need to check if it has a value
+std::cout << "distance: " << ray.get_distance() << std::endl;
+std::cout << "direction: " << ray.get_direction() << std::endl;
+std::cout << "position: " << ray.get_position() << std::endl;
+
+std::cout << "within_range length(5): " << ray.within_range(5) << std::endl;
+std::cout << "within_range point(1,2,3): " << ray.within_range({1,2,3}) << std::endl;
+
+std::cout << "point (distance 5 from position): " << ray.get_point(5).value() << std::endl;
+```
 
 ---
 
