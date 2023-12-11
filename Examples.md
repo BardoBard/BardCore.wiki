@@ -86,7 +86,7 @@ direction, not a position.
 
 ---
 
-If you'd like to rotate a 3D object around an axis, you can use the quaternion class.
+If you'd like to rotate/mirror a 3D object around an axis, you can use the quaternion class.
 
 ```c++
 #include "BardCore/math/imaginary/quaternion.h"
@@ -99,32 +99,14 @@ constexpr bardcore::point3d p1(1, 2, 3);
 constexpr bardcore::vector3d v1(4, 5, 6);
 
 const bardcore::point3d rotated_point = bardcore::quaternion::rotate( p1, v1, 90.f );
+constexpr bardcore::point3d mirrored_point = bardcore::quaternion::mirror( p1, v1 );
 
-std::cout << "rotated point: " << rotated_point << std::endl;
+std::cout << "mirrored point: " << mirrored_point << std::endl; //or rotate 180
+std::cout << "rotated point (90 degrees): " << rotated_point << std::endl;
 ```
 
 Here we rotate the point (1, 2, 3) around a vector (4, 5, 6) by 90 degrees.
-
----
-
-We can also mirror a 3D object around a vector.
-
-```c++
-#include <BardCore/math/imaginary/quaternion.h>
-#include <BardCore/math/point3d.h>
-#include <BardCore/math/vector3d.h>
-```
-
-```c++
-constexpr bardcore::point3d p1(1, 2, 3);
-constexpr bardcore::vector3d v1(4, 5, 6);
-
-constexpr bardcore::point3d mirrored_point = bardcore::quaternion::mirror( p1, v1 );
-
-std::cout << "mirrored point: " << mirrored_point << std::endl;
-```
-
-Here we mirror the point (1, 2, 3) around a vector (4, 5, 6).
+Mirroring a point is the same as rotating it 180 degrees.
 
 ---
 
@@ -172,7 +154,7 @@ try
     constexpr bardcore::point3d p1(1, 2, 3);
     constexpr bardcore::vector3d v1(0, 0, 0);
 
-    constexpr bardcore::point3d mirrored_point = bardcore::quaternion::mirror( p1, v1 ); // will throw exception
+    const bardcore::point3d mirrored_point = bardcore::quaternion::mirror( p1, v1 ); // will throw exception
 
     std::cout << "mirrored point: " << mirrored_point << std::endl; // code will never reach here
 }
