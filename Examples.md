@@ -31,7 +31,9 @@ product, cross product, normalisation, etc.
 
 ```c++
 #include <BardCore/math/vector3d.h>
+```
 
+```c++
 constexpr bardcore::vector3d v1(1, 2, 3);
 constexpr bardcore::vector3d v2(4, 5, 6);
 
@@ -52,7 +54,9 @@ You can also do operations on points.
 
 ```c++
 #include <BardCore/math/point3d.h>
+```
 
+```c++
 constexpr bardcore::point3d p1(1, 2, 3);
 constexpr bardcore::point3d p2(4, 5, 6);
 
@@ -69,7 +73,9 @@ You're also able to add vectors to points, and points to vectors. This is useful
 ```c++
 #include <BardCore/math/vector3d.h>
 #include <BardCore/math/point3d.h>
+```
 
+```c++
 constexpr bardcore::vector3d v1(1, 2, 3);
 constexpr bardcore::point3d p1(4, 5, 6);
 std::cout << "new point: "<< p1 + v1 << std::endl;
@@ -86,7 +92,9 @@ If you'd like to rotate a 3D object around an axis, you can use the quaternion c
 #include "BardCore/math/imaginary/quaternion.h"
 #include <BardCore/math/point3d.h>
 #include <BardCore/math/vector3d.h>
+```
 
+```c++
 constexpr bardcore::point3d p1(1, 2, 3);
 constexpr bardcore::vector3d v1(4, 5, 6);
 
@@ -105,7 +113,9 @@ We can also mirror a 3D object around a vector.
 #include <BardCore/math/imaginary/quaternion.h>
 #include <BardCore/math/point3d.h>
 #include <BardCore/math/vector3d.h>
+```
 
+```c++
 constexpr bardcore::point3d p1(1, 2, 3);
 constexpr bardcore::vector3d v1(4, 5, 6);
 
@@ -124,7 +134,9 @@ A ray is a line that has a direction, distance and a position. We can use the ra
 #include <BardCore/utility/ray.h>
 #include <BardCore/math/point3d.h>
 #include <BardCore/math/vector3d.h>
+```
 
+```c++
 constexpr bardcore::point3d p1(1, 2, 3);
 constexpr bardcore::vector3d v1(4, 5, 6);
 constexpr float distance = 10.f;
@@ -152,7 +164,9 @@ You might encounter exceptions when using the library. These are thrown when you
 #include <BardCore/math/imaginary/quaternion.h>
 #include <BardCore/math/point3d.h>
 #include <BardCore/math/vector3d.h>
+```
 
+```c++
 try
 {
     constexpr bardcore::point3d p1(1, 2, 3);
