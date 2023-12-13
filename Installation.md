@@ -4,6 +4,8 @@
 
 To include BardCore in cmake (for platforms outside of Windows, or because of cross compiling) use the following example:
 
+1. Make a CMakeLists.txt with
+
 ```cmake
 # Minimum CMake version
 cmake_minimum_required(VERSION 3.1...3.23)
@@ -43,6 +45,28 @@ target_link_libraries(${PROJECT_NAME} PUBLIC ${BardCore_LIBRARY})
 
 add_dependencies(${PROJECT_NAME} BardCore)
 ```
+
+2. Add main.cpp
+
+```c++
+#include <iostream>
+#include <BardCore/math/point3d.h>
+
+int main() {
+    std::cout << bardcore::point3d(1,2,3) << std::endl;
+    return 0;
+}
+```
+
+3. Either build using an IDE or use the CLI:
+
+* (CLI)
+```
+mkdir build && cd build
+cmake ..
+```
+
+Then either `make` on Linux or `msbuild`/`g++` on windows
 
 ### Visual Studio
 
