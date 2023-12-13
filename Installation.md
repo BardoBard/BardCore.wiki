@@ -1,4 +1,52 @@
-## Download
+## Install-Package
+
+### Cmake
+
+To include BardCore in cmake (for platforms outside of Windows, or because of cross compiling) use the following example:
+
+```cmake
+# Minimum CMake version
+cmake_minimum_required(VERSION 3.1...3.23)
+
+# c++ 17
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED YES)
+
+project(test)
+
+include(ExternalProject)
+
+# Install from nuget.org then unzip it in the Cmake Binary dir
+ExternalProject_Add(
+    BardCore
+    PREFIX ${CMAKE_CURRENT_BINARY_DIR}/BardCore
+    URL https://www.nuget.org/api/v2/package/BardCore/0.1.12
+    DOWNLOAD_NAME BardCore.zip
+    DOWNLOAD_DIR ${CMAKE_CURRENT_BINARY_DIR}/BardCore
+    SOURCE_DIR ${CMAKE_CURRENT_BINARY_DIR}/BardCore/src/BardCore
+    CONFIGURE_COMMAND ""
+    BUILD_COMMAND ""
+    INSTALL_COMMAND ""
+)
+
+# Set Include directories
+set(BardCore_INCLUDE_DIR ${CMAKE_CURRENT_BINARY_DIR}/BardCore/src/BardCore/build/native/include)
+set(BardCore_LIBRARY ${CMAKE_CURRENT_BINARY_DIR}/BardCore/src/BardCore/lib/BardCore.lib)
+
+include_directories(${BardCore_INCLUDE_DIR})
+
+# Make exe
+add_executable(${PROJECT_NAME} main.cpp)
+
+# Link BardCore
+target_link_libraries(${PROJECT_NAME} PUBLIC ${BardCore_LIBRARY})
+
+add_dependencies(${PROJECT_NAME} BardCore)
+```
+
+### Visual Studio
+
+To use it in visual studio (or jetbrains):
 
 1. Make a new c++ project in [visual studio](https://visualstudio.microsoft.com/downloads/) (console or otherwise).
 
