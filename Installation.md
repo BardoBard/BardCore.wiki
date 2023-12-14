@@ -10,7 +10,7 @@ To include BardCore in cmake (for platforms outside of Windows, or because of cr
 # Minimum CMake version
 cmake_minimum_required(VERSION 3.1...3.23)
 
-# c++ 17
+# Set C++ version
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED YES)
 
@@ -22,11 +22,10 @@ include(ExternalProject)
 ExternalProject_Add(
     BardCore
     PREFIX ${CMAKE_CURRENT_BINARY_DIR}/BardCore
-    URL https://www.nuget.org/api/v2/package/BardCore/0.1.12
+    URL https://www.nuget.org/api/v2/package/BardCore/ # put version number here e.g 0.1.13 (if nothing: default latest)
     DOWNLOAD_NAME BardCore.zip
     DOWNLOAD_DIR ${CMAKE_CURRENT_BINARY_DIR}/BardCore
     SOURCE_DIR ${CMAKE_CURRENT_BINARY_DIR}/BardCore/src/BardCore
-    DOWNLOAD_EXTRACT_TIMESTAMP ON
     CONFIGURE_COMMAND ""
     BUILD_COMMAND ""
     INSTALL_COMMAND ""
@@ -45,6 +44,10 @@ add_executable(${PROJECT_NAME} main.cpp)
 target_link_libraries(${PROJECT_NAME} PUBLIC ${BardCore_LIBRARY})
 
 add_dependencies(${PROJECT_NAME} BardCore)
+
+if(WIN32)
+    set_property(DIRECTORY ${BardCore_SOURCE_DIR} PROPERTY EP_UPDATE_DISCONNECTED 1)
+endif()
 ```
 
 2. Add main.cpp
