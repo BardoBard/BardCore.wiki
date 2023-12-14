@@ -62,8 +62,11 @@ int main() {
 3. Either build using an IDE or use the CLI:
 
 * (CLI)
-```
+```bash
 mkdir build && cd build
+```
+
+```bash
 cmake ..
 ```
 
