@@ -40,7 +40,7 @@ endif()
 
 # Set Include directories
 set(BardCore_INCLUDE_DIR ${CMAKE_CURRENT_BINARY_DIR}/BardCore/src/BardCore/build/native/include)
-set(BardCore_LIBRARY ${CMAKE_CURRENT_BINARY_DIR}/BardCore/src/BardCore/lib/${ARCH_DIR}/BardCore.lib)
+set(BardCore_LIBRARY ${CMAKE_CURRENT_BINARY_DIR}/BardCore/src/BardCore/lib/${ARCH_DIR}/release/BardCore.lib)
 
 include_directories(${BardCore_INCLUDE_DIR})
 
