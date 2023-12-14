@@ -31,9 +31,16 @@ ExternalProject_Add(
     INSTALL_COMMAND ""
 )
 
+# Get x64/x86
+if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+    set(ARCH_DIR "x64")
+else()
+    set(ARCH_DIR "x86")
+endif()
+
 # Set Include directories
 set(BardCore_INCLUDE_DIR ${CMAKE_CURRENT_BINARY_DIR}/BardCore/src/BardCore/build/native/include)
-set(BardCore_LIBRARY ${CMAKE_CURRENT_BINARY_DIR}/BardCore/src/BardCore/lib/BardCore.lib)
+set(BardCore_LIBRARY ${CMAKE_CURRENT_BINARY_DIR}/BardCore/src/BardCore/lib/${ARCH_DIR}/BardCore.lib)
 
 include_directories(${BardCore_INCLUDE_DIR})
 
