@@ -10,7 +10,7 @@ Include the header file you need
 #include <BardCore/math/vector3d.h>
 ```
 
-This will allow you to use the vector3 class.
+This will allow you to use the vector3d class.
 
 ```c++
 constexpr bardcore::vector3d v1(1, 2, 3);
