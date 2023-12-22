@@ -19,7 +19,7 @@ constexpr bardcore::vector3d v1(1, 2, 3);
 constexpr bardcore::vector3d v2(4, 5, 6);
 constexpr bardcore::vector3d v3 = v1 + v2;
 
-std::cout << "new point: " << v3 << std::endl;
+std::cout << "new vector: " << v3 << std::endl;
 ```
 
 This will print out the vector (5, 7, 9) to the console.
