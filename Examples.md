@@ -137,8 +137,6 @@ constexpr float distance = 10.f;
 
 constexpr bardcore::utility::ray ray(p1, v1, distance);
 
-std::cout << "ray: " << ray << std::endl;
-
 std::cout << "distance: " << ray.get_distance() << std::endl;
 std::cout << "direction: " << ray.get_direction() << std::endl;
 std::cout << "position: " << ray.get_position() << std::endl;
