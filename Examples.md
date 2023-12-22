@@ -166,10 +166,10 @@ constexpr float intensity = 10.f;
 constexpr bardcore::utility::light light(light_position, intensity);
 
 std::cout << "light: " << light << std::endl;
-std::cout << "inverse square law: " << light.inverse_square_law(10) << std::endl;
+std::cout << "inverse square law(10): " << light.inverse_square_law(10) << std::endl;
 
 constexpr bardcore::point3d end(4,5,6);
-std::cout << "inverse square law: " << light.inverse_square_law(end) << std::endl;
+std::cout << "inverse square law(4,5,6): " << light.inverse_square_law(end) << std::endl;
 ```
 
 ---
