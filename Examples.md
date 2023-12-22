@@ -99,7 +99,7 @@ direction, not a position.
 If you'd like to rotate/mirror a 3D object around an axis, you can use the quaternion class.
 
 ```c++
-#include "BardCore/math/imaginary/quaternion.h"
+#include <BardCore/math/imaginary/quaternion.h>
 #include <BardCore/math/point3d.h>
 #include <BardCore/math/vector3d.h>
 ```
