@@ -195,7 +195,7 @@ try
 
     std::cout << "mirrored point: " << mirrored_point << std::endl; // code will never reach here
 }
-catch (const bardcore::exceptions::bard_exception& e)
+catch (const bardcore::exception::bard_exception& e)
 {
     std::cout << "exception: " << e.what() << std::endl;
 }
