@@ -30,12 +30,11 @@ This will print out the vector (5, 7, 9) to the console.
 
 ## Vector
 
-You can do many more operations on vectors, such as dot
-product, cross product, normalisation, etc.
-
 ```c++
 #include <BardCore/math/vector3d.h>
 ```
+
+You can do many more operations on vectors, such as dot product, cross product, normalisation, etc.
 
 ```c++
 constexpr bardcore::vector3d v1(1, 2, 3);
@@ -50,17 +49,20 @@ std::cout << "dot: " << v1.dot(v2) << std::endl;
 std::cout << "angle_dot: " << v1.angle_dot(v2) << std::endl;
 std::cout << "angle_degrees: " << v1.angle_degrees(v2) << std::endl;
 std::cout << "angle_radians: " << v1.angle_radians(v2) << std::endl;
+
+// c++ 17 returns an optional, c++ 14 returns a unique pointer
+std::cout << "reflection: " << *v1.reflection(v2) << std::endl;
 ```
 
 ---
 
 ## Point
 
-You can also do operations on points.
-
 ```c++
 #include <BardCore/math/point3d.h>
 ```
+
+You can also do operations on points.
 
 ```c++
 constexpr bardcore::point3d p1(1, 2, 3);
@@ -76,12 +78,12 @@ std::cout << "vector: " << p1.get_vector(p2) << std::endl;
 
 ## Dimensional algebra
 
-You're also able to add vectors to points, and points to vectors. This is useful for moving points around in space.
-
 ```c++
 #include <BardCore/math/vector3d.h>
 #include <BardCore/math/point3d.h>
 ```
+
+You're also able to add vectors to points, and points to vectors. This is useful for moving points around in space.
 
 ```c++
 constexpr bardcore::vector3d v1(1, 2, 3);
@@ -94,15 +96,53 @@ direction, not a position.
 
 ---
 
-## Quaternion
+## Math
 
-If you'd like to rotate/mirror a 3D object around an axis, you can use the quaternion class.
+```c++
+#include <BardCore/math/math.h>
+```
+
+The math class has a lot of useful functions.
+
+Almost all math functions have a constexpr and runtime implementation. The runtime uses std, the standard library.
+
+```c++
+constexpr double sqrt = bardcore::math::sqrt(4);
+constexpr double pow = bardcore::math::pow(2, 3);
+constexpr double sin = bardcore::math::sin(45673);
+constexpr double cos = bardcore::math::cos(-23);
+constexpr double tan = bardcore::math::tan(12);
+
+std::cout << "constexpr sqrt(4): " << sqrt << "\n";
+std::cout << "runtime sqrt(4): " << bardcore::math::sqrt(4) << "\n\n";
+
+std::cout << "constexpr pow(2, 3): " << pow << std::endl;
+std::cout << "runtime pow(2, 3): " << bardcore::math::pow(2, 3) << "\n\n";
+
+std::cout << "constexpr sin(45673 rad): " << sin << "\n";
+std::cout << "runtime sin(45673 rad): " << bardcore::math::sin(45673) << "\n\n";
+
+std::cout << "constexpr cos(-23 rad): " << cos << "\n";
+std::cout << "runtime cos(-23 rad): " << bardcore::math::cos(-23) << "\n\n";
+
+std::cout << "constexpr tan(12 rad): " << tan << "\n";
+std::cout << "runtime tan(12 rad): " << bardcore::math::tan(12) << "\n\n";
+
+std::cout << "sign(-2): " << bardcore::math::sign(-2) << "\n"; //this is both constexpr and runtime
+std::cout << "abs(-2): " << bardcore::math::abs(-2) << "\n"; //this is both constexpr and runtime
+```
+
+---
+
+## Quaternion
 
 ```c++
 #include <BardCore/math/imaginary/quaternion.h>
 #include <BardCore/math/point3d.h>
 #include <BardCore/math/vector3d.h>
 ```
+
+If you'd like to rotate/mirror a 3D object around an axis, you can use the quaternion class.
 
 ```c++
 constexpr bardcore::point3d p1(1, 2, 3);
@@ -116,13 +156,12 @@ std::cout << "rotated point (90 degrees): " << rotated_point << std::endl;
 ```
 
 Here we rotate the point (1, 2, 3) around a vector (4, 5, 6) by 90 degrees.
+
 Mirroring a point is the same as rotating it 180 degrees.
 
 ---
 
 ## Ray
-
-A ray is a line that has a direction, distance and a position. We can use the ray class to do some useful calculations.
 
 ```c++
 #include <BardCore/utility/ray.h>
@@ -130,10 +169,12 @@ A ray is a line that has a direction, distance and a position. We can use the ra
 #include <BardCore/math/vector3d.h>
 ```
 
+A ray is a line that has a direction, distance and a position. We can use the ray class to do some useful calculations.
+
 ```c++
 constexpr bardcore::point3d p1(1, 2, 3);
 constexpr bardcore::vector3d v1(4, 5, 6);
-constexpr float distance = 10.f;
+constexpr double distance = 10;
 
 constexpr bardcore::utility::ray ray(p1, v1, distance);
 
@@ -144,7 +185,7 @@ std::cout << "position: " << ray.get_position() << std::endl;
 std::cout << "within_range length(5): " << ray.within_range(5) << std::endl;
 std::cout << "within_range point(1,2,3): " << ray.within_range({1,2,3}) << std::endl;
 
-// c++ 17 returns an optional, c++ 14 or lower returns a unique pointer
+// c++ 17 returns an optional, c++ 14 returns a unique pointer
 std::cout << "point (distance 5 from position): " << *ray.get_point(5) << std::endl;
 ```
 
@@ -152,15 +193,16 @@ std::cout << "point (distance 5 from position): " << *ray.get_point(5) << std::e
 
 ## Light
 
-A light has a position and intensity. A light's energy decreases with distance.
 ```c++
 #include <BardCore/utility/light.h>
 #include <BardCore/math/point3d.h>
 ```
 
+A light has a position and intensity. A light's energy decreases with distance.
+
 ```c++
 constexpr bardcore::point3d light_position(1, 2, 3);
-constexpr float intensity = 10.f;
+constexpr double intensity = 10;
 
 
 constexpr bardcore::utility::light light(light_position, intensity);
@@ -174,9 +216,50 @@ std::cout << "inverse square law(4,5,6): " << light.inverse_square_law(end) << s
 
 ---
 
-## Exceptions
+## Camera
 
-You might encounter exceptions when using the library. These are thrown when you try to do something that is undefined.
+```c++
+#include <BardCore/utility/camera.h>
+#include <BardCore/math/point3d.h>
+#include <BardCore/math/vector3d.h>
+```
+
+Camera is used for rendering. It has a position, direction and field of view.
+
+The camera also has a private screen generator, which is uses as a helper to shoot rays into the scene.
+
+```c++
+constexpr bardcore::point3d camera_position(1, 2, 3);
+constexpr bardcore::vector3d camera_direction(0, 0, 1); // pointing upwards
+constexpr unsigned int field_of_view = 90;
+constexpr unsigned int width = 100;
+constexpr unsigned int height = 100;
+constexpr double distance = 100; // distance the ray will travel, this can be used later to check if the ray is out of range
+
+constexpr bardcore::utility::camera camera(camera_position, camera_direction, width, height, field_of_view);
+
+std::cout << "camera: " << camera << std::endl;
+std::cout << "ray (0,0): " << camera.shoot_ray(0, 0, distance) << std::endl;
+std::cout << "ray (50,50): " << camera.shoot_ray(50, 50, distance) << std::endl;
+std::cout << "ray (99,99): " << camera.shoot_ray(99, 99, distance) << std::endl; // 99 is the max width and height
+```
+
+If you wish to render a scene, you can use the camera to shoot rays into the scene.
+
+```c++
+for (unsigned int i = 0; i < camera.get_screen_height(); i++)
+    for (unsigned int j = 0; j < camera.get_screen_width(); j++)
+    {
+        // raytrace here for each pixel
+        std::cout << "width " << j << " height " << i << std::endl;
+    }
+```
+
+Here we loop through each pixel on the screen and shoot a ray into the scene.
+
+---
+
+## Exceptions
 
 ```c++
 #include <BardCore/math/imaginary/quaternion.h>
@@ -184,6 +267,7 @@ You might encounter exceptions when using the library. These are thrown when you
 #include <BardCore/math/vector3d.h>
 ```
 
+You might encounter exceptions when using the library. These are thrown when you try to do something that is undefined.
 
 ```c++
 try
