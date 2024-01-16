@@ -4,9 +4,34 @@ We'll talk about the mathematics in 3D/4D space.
 
 Refer to the examples at the bottom of the page for more intuitive understanding.
 
+# Symbols
+
+Please refer to the [wiki](https://en.wikipedia.org/wiki/List_of_mathematical_symbols_by_subject) for all of the
+symbols. \
+Symbols used in this document:
+
+| Symbol            | Meaning                                                                  | Description                                                                                 |
+|-------------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| $\mathbb{R}$      | [Real numbers](https://en.wikipedia.org/wiki/Real_number)                | Real numbers are all numbers that can be written on a number line.                          |
+| $\mathbb{R}^n$    | Real numbers in n-dimensional space                                      | Real numbers in n-dimensional space.                                                        |
+| $\vec{v}$         | [Vector](https://en.wikipedia.org/wiki/Vector_(mathematics_and_physics)) | A vector is a line that starts at the origin and points somewhere.                          |
+| $\hat{v}$         | [Unit vector](https://en.wikipedia.org/wiki/Unit_vector)                 | A unit vector is a vector with a length of 1.                                               |
+| $\pi$             | [Pi](https://en.wikipedia.org/wiki/Pi)                                   | Pi is a mathematical constant (3.14...)                                                     |
+| $\theta\degree$   | [Angle in degrees](https://en.wikipedia.org/wiki/Degree_(angle))         | Angle in degrees (0 - 360).                                                                 |
+| $\theta_{rad}$    | [Angle in radians](https://en.wikipedia.org/wiki/Radian)                 | Angle in radians (0 - $2\pi$).                                                              |
+| $\degree$         | Degree                                                                   | Degree symbol.                                                                              |
+| $\angle$          | [Angle](https://en.wikipedia.org/wiki/Angle)                             | Angle symbol.                                                                               |
+| $\parallel$       | [Parallel](https://en.wikipedia.org/wiki/Parallel_(geometry))            | A parallel object is pointing in the same direction as another.                             |
+| $\perp$           | [Perpendicular](https://en.wikipedia.org/wiki/Orthogonality)             | A perpendicular object is pointing in a 90 degree angle.                                    |
+| $\cdot$           | [Dot product](https://en.wikipedia.org/wiki/Dot_product)                 | Dot product is a way to calculate the angle between two vectors.                            |
+| $\times$          | [Cross product](https://en.wikipedia.org/wiki/Cross_product)             | Cross product is a way to calculate a vector perpendicular to two other vectors.            |
+| $\Leftrightarrow$ | Equivalent                                                               | Equivalent means that the left side is equal to the right side.                             |
+| $\Rightarrow$     | Logical consequence                                                      | Logical consequence means that the properties of the right side are true for the left side. |
+
 # [Generic 3D object](https://github.com/BardoBard/BardCore/blob/master/BardCore/include/BardCore/interfaces/dimension3.h)
 
-Let's start with definitions again:
+Let's start with definitions, don't be intimidated by the math, it's not as hard as it looks. \
+Later on in the examples you'll see that it's actually quite simple.
 
 $$
 \vec{v} =
@@ -25,7 +50,8 @@ I'll be using the notation $\mathbb{R}^3$ a lot, so it's important to understand
 
 ## [3D addition](https://github.com/search?q=repo%3ABardoBard%2FBardCore+path%3A**%2Fdimension3.h+operator%2B&type=code)
 
-We can add $\mathbb{R}^3$ together, this is called addition. Here the $x_1$ $y_1$ $z_1$ get added to $x_2$ $y_2$ $z_2$
+We can add two $\mathbb{R}^3$ objects together, this is called addition. Here the $x_1$ $y_1$ $z_1$ get added to $x_2$
+$y_2$ $z_2$
 respectively.
 
 $$
@@ -49,7 +75,7 @@ $$
 
 ## [3D subtraction](https://github.com/search?q=repo%3ABardoBard%2FBardCore+path%3A**%2Fdimension3.h+operator-&type=code)
 
-We can also subtract $\mathbb{R}^3$ from each other, this is called subtraction.
+We can also subtract $\mathbb{R}^3$ objects from each other, this is called subtraction.
 
 $$
 \vec{v}_1 - \vec{v}_2 = \vec{v}_3 \Leftrightarrow
@@ -107,9 +133,11 @@ z_1 \\
 \end{bmatrix}
 $$
 
+---
+
 # [Vector operations](https://github.com/BardoBard/BardCore/blob/master/BardCore/include/BardCore/math/vector3d.h)
 
-Vectors, like mentioned before, start at the origin points to a position in space. \
+Vectors start at the origin and points to a position in space. \
 Vectors are written with a little arrow on top of the name, like this: $\vec{v}$.
 
 ## [Magnitude/Length](https://github.com/search?q=repo%3ABardoBard%2FBardCore+path%3A**%2Fvector3d.h+length&type=code)
@@ -134,15 +162,18 @@ $$
 x^2 + y^2 + z^2
 $$
 
+It's important to understand that the result of the magnitude of a vector is the size of the vector, which is a number.
+
 ## [Normalization](https://github.com/search?q=repo%3ABardoBard%2FBardCore+path%3A**%2Fvector3d.h+normalize&type=code)
 
 Now that we know how to calculate the magnitude of a vector, we can normalize a vector.
 
-Normalization is the process of making a vector have a magnitude of 1, yet the same direction. \
-It will result in a vector with length 1, this is used for calculating the angle between two vectors, and a lot more
+Normalization is the process of making a vector have a length of 1, yet the same direction. \
+This is used for calculating the angle between two vectors, and a lot more
 which we'll see later.
 
-A normalized vector is also called a unit vector, and is written with a little hat on top of the name, like this:
+A normalized vector is also called a [unit vector](#symbols), and is written with a little hat on top of the name, like
+this:
 $\hat{v}$.
 
 $$
@@ -156,6 +187,8 @@ $$
 \end{bmatrix}
 $$
 
+Now if we calculate the magnitude of a normalized vector, we get 1.
+
 ## [Dot product](https://github.com/search?q=repo%3ABardoBard%2FBardCore+path%3A**%2Fvector3d.h+dot&type=code)
 
 The dot product is a way to calculate the angle between two vectors. \
@@ -163,11 +196,11 @@ The dot product is also called the scalar product.
 
 The result of the dot product is a number between -1 and 1.
 
-| Dot product | Definition                       | Explanation                                                         |
-|-------------|----------------------------------|---------------------------------------------------------------------|
-| 1           | $\vec{v}_1 \parallel \vec{v}_2$  | This means that the vectors are pointing in the same direction.     |
-| 0           | $\vec{v}_1 \perp \vec{v}_2$      | This means that the vectors are perpendicular to each other.        |
-| -1          | $\vec{v}_1 \parallel -\vec{v}_2$ | This means that the vectors are pointing in the opposite direction. |
+| Dot product | Definition                       | Explanation                                     | Angle        |
+|-------------|----------------------------------|-------------------------------------------------|--------------|
+| 1           | $\vec{v}_1 \parallel \vec{v}_2$  | Vectors are pointing in the same direction.     | $0\degree$   |
+| 0           | $\vec{v}_1 \perp \vec{v}_2$      | Vectors are perpendicular to each other.        | $90\degree$  |
+| -1          | $\vec{v}_1 \parallel -\vec{v}_2$ | Vectors are pointing in the opposite direction. | $180\degree$ |
 
 $$
 \vec{v}_1 \cdot \vec{v}_2 = \vec{v}_3 =
@@ -185,13 +218,13 @@ x_1 * x_2 + y_1 * y_2 + z_1 * z_2
 $$
 
 The notation is a literal dot sign, not a multiplication sign. \
-The dot product is a scalar, meaning that it's a number, not a vector.
+The dot product is a scalar, meaning that it's a number.
 
-Dot product is sometimes written as $(\vec{v}_1 , \vec{v}_2)$ where $(\vec{v}_1 , \vec{v}_2).
+Dot product is sometimes written as $(\vec{v}_1 , \vec{v}_2)$ instead of $\vec{v}_1 \cdot \vec{v}_2$.
 
 ## [Cross product](https://github.com/search?q=repo%3ABardoBard%2FBardCore+path%3A**%2Fvector3d.h+cross&type=code)
 
-The cross product is a way to calculate a vector that is perpendicular $\perp$ (90 degrees) to two other vectors. \
+The cross product is a way to calculate a vector that is perpendicular $\perp$ ($90\degree$) to two other vectors. \
 Naturally this means that the cross product is a vector.
 
 $$
@@ -215,6 +248,8 @@ $$
 
 You can see the notation is a literal cross sign.
 
+Cross product is sometimes written as $[\vec{v}_1 , \vec{v}_2]$ instead of $\vec{v}_1 \times \vec{v}_2$.
+
 ## [Angle between vectors](https://github.com/search?q=repo%3ABardoBard%2FBardCore+path%3A**%2Fvector3d.h+angle&type=code)
 
 Now that we know how to calculate the dot product, we can calculate the angle between two vectors. \
@@ -225,17 +260,18 @@ $$
 \cos^{-1}(\frac{\vec{v}_1}{|\vec{v}_1|} \cdot \frac{\vec{v}_2}{|\vec{v}_2|})
 $$
 
-Here theta $\theta$ is in radians, we can also calculate the angle in degrees $\degree$.
+Here theta $\theta$ is in radians, we can also calculate the angle in degrees.
 
 $$
-\theta\degree = \theta_{rad} * \frac{180}{\pi}
+\theta\degree = \theta_{rad} * \frac{180}{\pi} \Leftrightarrow \cos^{-1}(\hat{v}_1 \cdot \hat{v}_2) * \frac{180}{\pi}
 $$
 
-That being said, these are slow operations, it's better to use a dot product to calculate the angle between two vectors. \
+That being said, these are slow operations, it's better to use a dot product to calculate the angle between two
+vectors. \
 Which we've already seen, just make sure to normalize the vectors first.
 
 $$
-\hat{v}_1 \cdot \hat{v}_2
+\hat{v}_1 \cdot \hat{v}_2 \Rightarrow \lbrace-1 \leq \theta \leq 1\rbrace
 $$
 
-Where $\theta \Rightarrow \lbrace-1, \leq \theta, \leq 1\rbrace$ like mentioned in [dot product](#dot-product).
+Like mentioned in the [dot product](#dot-product), only here we normalize both vectors first.
