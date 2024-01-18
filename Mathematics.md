@@ -10,23 +10,23 @@ Please refer to the [wiki](https://en.wikipedia.org/wiki/List_of_mathematical_sy
 symbols. \
 Symbols used in this document:
 
-| Symbol            | Meaning                                                                  | Description                                                                                 |
-|-------------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
-| $\mathbb{R}$      | [Real numbers](https://en.wikipedia.org/wiki/Real_number)                | Real numbers are all numbers that can be written on a number line.                          |
-| $\mathbb{R}^n$    | Real numbers in n-dimensional space                                      | Real numbers in n-dimensional space.                                                        |
-| $\vec{v}$         | [Vector](https://en.wikipedia.org/wiki/Vector_(mathematics_and_physics)) | A vector is a line that starts at the origin and points somewhere.                          |
-| $\hat{v}$         | [Unit vector](https://en.wikipedia.org/wiki/Unit_vector)                 | A unit vector is a vector with a length of 1.                                               |
-| $\pi$             | [Pi](https://en.wikipedia.org/wiki/Pi)                                   | Pi is a mathematical constant (3.14...)                                                     |
-| $\theta\degree$   | [Angle in degrees](https://en.wikipedia.org/wiki/Degree_(angle))         | Angle in degrees (0 - 360).                                                                 |
-| $\theta_{rad}$    | [Angle in radians](https://en.wikipedia.org/wiki/Radian)                 | Angle in radians (0 - $2\pi$).                                                              |
-| $\degree$         | Degree                                                                   | Degree symbol.                                                                              |
-| $\angle$          | [Angle](https://en.wikipedia.org/wiki/Angle)                             | Angle symbol.                                                                               |
-| $\parallel$       | [Parallel](https://en.wikipedia.org/wiki/Parallel_(geometry))            | A parallel object is pointing in the same direction as another.                             |
-| $\perp$           | [Perpendicular](https://en.wikipedia.org/wiki/Orthogonality)             | A perpendicular object is pointing in a 90 degree angle.                                    |
-| $\cdot$           | [Dot product](https://en.wikipedia.org/wiki/Dot_product)                 | Dot product is a way to calculate the angle between two vectors.                            |
-| $\times$          | [Cross product](https://en.wikipedia.org/wiki/Cross_product)             | Cross product is a way to calculate a vector perpendicular to two other vectors.            |
-| $\Leftrightarrow$ | Equivalent                                                               | Equivalent means that the left side is equal to the right side.                             |
-| $\Rightarrow$     | Logical consequence                                                      | Logical consequence means that the properties of the right side are true for the left side. |
+| Symbol          | Meaning                                                                  | Description                                                                                 |
+|-----------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| $\mathbb{R}$    | [Real numbers](https://en.wikipedia.org/wiki/Real_number)                | Real numbers are all numbers that can be written on a number line.                          |
+| $\mathbb{R}^n$  | Real numbers in n-dimensional space                                      | Real numbers in n-dimensional space.                                                        |
+| $\vec{v}$       | [Vector](https://en.wikipedia.org/wiki/Vector_(mathematics_and_physics)) | A vector is a line that starts at the origin and points somewhere.                          |
+| $\hat{v}$       | [Unit vector](https://en.wikipedia.org/wiki/Unit_vector)                 | A unit vector is a vector with a length of 1.                                               |
+| $\pi$           | [Pi](https://en.wikipedia.org/wiki/Pi)                                   | Pi is a mathematical constant (3.14...)                                                     |
+| $\theta\degree$ | [Angle in degrees](https://en.wikipedia.org/wiki/Degree_(angle))         | Angle in degrees (0 - 360).                                                                 |
+| $\theta_{rad}$  | [Angle in radians](https://en.wikipedia.org/wiki/Radian)                 | Angle in radians (0 - $2\pi$).                                                              |
+| $\degree$       | Degree                                                                   | Degree symbol.                                                                              |
+| $\angle$        | [Angle](https://en.wikipedia.org/wiki/Angle)                             | Angle symbol.                                                                               |
+| $\parallel$     | [Parallel](https://en.wikipedia.org/wiki/Parallel_(geometry))            | A parallel object is pointing in the same direction as another.                             |
+| $\perp$         | [Perpendicular](https://en.wikipedia.org/wiki/Orthogonality)             | A perpendicular object is pointing in a 90 degree angle.                                    |
+| $\cdot$         | [Dot product](https://en.wikipedia.org/wiki/Dot_product)                 | Dot product is a way to calculate the angle between two vectors.                            |
+| $\times$        | [Cross product](https://en.wikipedia.org/wiki/Cross_product)             | Cross product is a way to calculate a vector perpendicular to two other vectors.            |
+| $\triangleq$    | Equivalent by definition                                                 | Equivalent means that the left side is equal to the right side.                             |
+| $\Rightarrow$   | Logical consequence                                                      | Logical consequence means that the properties of the right side are true for the left side. |
 
 # [Generic 3D object](https://github.com/BardoBard/BardCore/blob/master/BardCore/include/BardCore/interfaces/dimension3.h)
 
@@ -55,7 +55,7 @@ $y_2$ $z_2$
 respectively.
 
 $$
-\vec{v}_1 + \vec{v}_2 = \vec{v}_3 \Leftrightarrow
+\vec{v}_1 + \vec{v}_2 = \vec{v}_3 \triangleq
 \begin{bmatrix}
 x_1 \\
 y_1 \\
@@ -78,7 +78,7 @@ $$
 We can also subtract $\mathbb{R}^3$ objects from each other, this is called subtraction.
 
 $$
-\vec{v}_1 - \vec{v}_2 = \vec{v}_3 \Leftrightarrow
+\vec{v}_1 - \vec{v}_2 = \vec{v}_3 \triangleq
 \begin{bmatrix}
 x_1 \\
 y_1 \\
@@ -263,7 +263,7 @@ $$
 Here theta $\theta$ is in radians, we can also calculate the angle in degrees.
 
 $$
-\theta\degree = \theta_{rad} * \frac{180}{\pi} \Leftrightarrow \cos^{-1}(\hat{v}_1 \cdot \hat{v}_2) * \frac{180}{\pi}
+\theta\degree = \theta_{rad} * \frac{180}{\pi} \triangleq \cos^{-1}(\hat{v}_1 \cdot \hat{v}_2) * \frac{180}{\pi}
 $$
 
 That being said, these are slow operations, it's better to use a dot product to calculate the angle between two
@@ -289,8 +289,10 @@ Here the $\vec{v}_1$ is the direction of the vector, and $\vec{v}_n$ is the norm
 This normalizes the normal vector, then calculates the reflection vector. \
 You could avoid this assuming $|\vec{v}_n| = 1$, but it's better to normalize the normal regardless.
 
-Important to note that the resulting reflection vector is not normalized, this obviously means that the incoming vector has the same magnitude as the outgoing vector.
+Important to note that the resulting reflection vector is not normalized, this obviously means that the incoming vector
+has the same magnitude as the outgoing vector.
 
-You could extend the definition to where $\hat{v}_n \cdot \vec{v}_1 < 0$ is invalid, this is due to the fact that the normal is pointing away from the incoming vector. \
+You could extend the definition to where $\hat{v}_n \cdot \vec{v}_1 < 0$ is invalid, this is due to the fact that the
+normal is pointing away from the incoming vector. \
 This is not necessary, but it's important to know that the normal should be pointing towards the incoming vector. \
 Perhaps turn the normal around if this is the case.
