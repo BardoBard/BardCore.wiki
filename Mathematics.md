@@ -83,7 +83,7 @@ $$
 x_1 \\
 y_1 \\
 z_1 \\
-\end{bmatrix} +
+\end{bmatrix} -
 \begin{bmatrix}
 x_2 \\
 y_2 \\
