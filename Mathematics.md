@@ -10,23 +10,25 @@ Please refer to the [wiki](https://en.wikipedia.org/wiki/List_of_mathematical_sy
 symbols. \
 Symbols used in this document:
 
-| Symbol          | Meaning                                                                  | Description                                                                                 |
-|-----------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
-| $\mathbb{R}$    | [Real numbers](https://en.wikipedia.org/wiki/Real_number)                | Real numbers are all numbers that can be written on a number line.                          |
-| $\mathbb{R}^n$  | Real numbers in n-dimensional space                                      | Real numbers in n-dimensional space.                                                        |
-| $\vec{v}$       | [Vector](https://en.wikipedia.org/wiki/Vector_(mathematics_and_physics)) | A vector is a line that starts at the origin and points somewhere.                          |
-| $\hat{v}$       | [Unit vector](https://en.wikipedia.org/wiki/Unit_vector)                 | A unit vector is a vector with a length of 1.                                               |
-| $\pi$           | [Pi](https://en.wikipedia.org/wiki/Pi)                                   | Pi is a mathematical constant (3.14...)                                                     |
-| $\theta\degree$ | [Angle in degrees](https://en.wikipedia.org/wiki/Degree_(angle))         | Angle in degrees (0 - 360).                                                                 |
-| $\theta_{rad}$  | [Angle in radians](https://en.wikipedia.org/wiki/Radian)                 | Angle in radians (0 - $2\pi$).                                                              |
-| $\degree$       | Degree                                                                   | Degree symbol.                                                                              |
-| $\angle$        | [Angle](https://en.wikipedia.org/wiki/Angle)                             | Angle symbol.                                                                               |
-| $\parallel$     | [Parallel](https://en.wikipedia.org/wiki/Parallel_(geometry))            | A parallel object is pointing in the same direction as another.                             |
-| $\perp$         | [Perpendicular](https://en.wikipedia.org/wiki/Orthogonality)             | A perpendicular object is pointing in a 90 degree angle.                                    |
-| $\cdot$         | [Dot product](https://en.wikipedia.org/wiki/Dot_product)                 | Dot product is a way to calculate the angle between two vectors.                            |
-| $\times$        | [Cross product](https://en.wikipedia.org/wiki/Cross_product)             | Cross product is a way to calculate a vector perpendicular to two other vectors.            |
-| $\triangleq$    | Equivalent by definition                                                 | Equivalent means that the left side is equal to the right side.                             |
-| $\Rightarrow$   | Logical consequence                                                      | Logical consequence means that the properties of the right side are true for the left side. |
+| Symbol          | Meaning                                                                  | Description                                                                                   |
+|-----------------|--------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| $\mathbb{R}$    | [Real numbers](https://en.wikipedia.org/wiki/Real_number)                | Real numbers are all numbers that can be written on a number line.                            |
+| $\mathbb{R}^n$  | Real numbers in n-dimensional space                                      | Real numbers in n-dimensional space.                                                          |
+| $\vec{v}$       | [Vector](https://en.wikipedia.org/wiki/Vector_(mathematics_and_physics)) | A vector is a line that starts at the origin and points somewhere.                            |
+| $\hat{v}$       | [Unit vector](https://en.wikipedia.org/wiki/Unit_vector)                 | A unit vector is a vector with a length of 1.                                                 |
+| $\pi$           | [Pi](https://en.wikipedia.org/wiki/Pi)                                   | Pi is a mathematical constant (3.14...)                                                       |
+| $\theta\degree$ | [Angle in degrees](https://en.wikipedia.org/wiki/Degree_(angle))         | Angle in degrees (0 - 360).                                                                   |
+| $\theta_{rad}$  | [Angle in radians](https://en.wikipedia.org/wiki/Radian)                 | Angle in radians (0 - $2\pi$).                                                                |
+| $\degree$       | Degree                                                                   | Degree symbol.                                                                                |
+| $\angle$        | [Angle](https://en.wikipedia.org/wiki/Angle)                             | Angle symbol.                                                                                 |
+| $\parallel$     | [Parallel](https://en.wikipedia.org/wiki/Parallel_(geometry))            | A parallel object is pointing in the same direction as another.                               |
+| $\perp$         | [Perpendicular](https://en.wikipedia.org/wiki/Orthogonality)             | A perpendicular object is pointing in a 90 degree angle.                                      |
+| $\cdot$         | [Dot product](https://en.wikipedia.org/wiki/Dot_product)                 | Dot product is a way to calculate the angle between two vectors.                              |
+| $\times$        | [Cross product](https://en.wikipedia.org/wiki/Cross_product)             | Cross product is a way to calculate a vector perpendicular to two other vectors.              |
+| $\leq$          | Less than or equal to                                                    | Less than or equal to means that the left side is less than or equal to the right side.       |
+| $\geq$          | Greater than or equal to                                                 | Greater than or equal to means that the left side is greater than or equal to the right side. |
+| $\triangleq$    | Equivalent by definition                                                 | Equivalent means that the left side is equal to the right side.                               |
+| $\Rightarrow$   | Logical consequence                                                      | Logical consequence means that the properties of the right side are true for the left side.   |
 
 # [Generic 3D object](https://github.com/BardoBard/BardCore/blob/master/BardCore/include/BardCore/interfaces/dimension3.h)
 
@@ -296,3 +298,44 @@ You could extend the definition to where $\hat{v}_n \cdot \vec{v}_1 < 0$ is inva
 normal is pointing away from the incoming vector. \
 This is not necessary, but it's important to know that the normal should be pointing towards the incoming vector. \
 Perhaps turn the normal around if this is the case.
+
+## [Refraction](https://github.com/search?q=repo%3ABardoBard%2FBardCore+path%3A**%2Fvector3d.h+refraction&type=code)
+
+Refraction is a way to calculate the direction of a vector after it passes through a surface. \
+This can be anything from glass, water, air, etc.
+
+With reference to the [wiki](https://en.wikipedia.org/wiki/Snell%27s_law#Vector_form) we can calculate the refraction
+vector.\
+We start with the definitions:
+
+$$
+r = \frac{n_1}{n_2}
+$$
+
+Here $n_1$ and $n_2$ are the [refractive mediums](https://en.wikipedia.org/wiki/List_of_refractive_indices#List), for
+example air and glass. \
+$r$ is the refractive ratio, which is the ratio between the refractive mediums.
+
+$$
+\cos\theta_1 = -\hat{v}_n \cdot \hat{v}_l
+$$
+
+This is just a simple dot product between the normal and the incoming vector. \
+The reason why it's inverted is because we want the angle between the normal and the incoming vector, not the outgoing.
+
+$$
+\sin\theta_2 = \sqrt{1 - r^2 * (1 - (\cos\theta_1)^2)}
+$$
+
+This is an important step, now we know the angle of the outgoing vector. \
+If the outgoing vector is pointing away from the surface, then the angle is invalid. \
+This means that we've got an internal reflection, which we can already calculate with the reflection vector.
+
+This means that if $\sin\theta_2 \geq 1$ then we throw it away:
+
+$$
+Ref_r\(\vec{v}_1, \vec{v}_n\, r\) = r * \hat{v}_1 + \(r * \cos\theta_1 - \sqrt{1 - r^2 * (1 - (\cos\theta_1)^2)}\) *
+\hat{v}_n \Rightarrow \lbrace\sin\theta_2 < 1\rbrace
+$$
+
+This is the final definition, here we calculate the refraction vector.
