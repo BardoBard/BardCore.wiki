@@ -339,3 +339,247 @@ Ref_r\(\vec{v}_1, \vec{v}_n\, r\) = r * \hat{v}_1 + \(r * \cos\theta_1 - \sqrt{1
 $$
 
 This is the final definition, here we calculate the refraction vector.
+
+# [Point operations](https://github.com/BardoBard/BardCore/blob/master/BardCore/include/BardCore/math/point3d.h)
+
+Points are very similar to vectors, but they don't have a direction. \
+Points are written with a capital letter, like this: $P$.
+
+## [Point to vector](https://github.com/search?q=repo%3ABardoBard%2FBardCore+path%3A**%2Fpoint3d.h+get_vector&type=code)
+
+We can convert a point to a vector, this is done by subtracting the origin from the point.
+
+$$
+\vec{V}_{P_2 \rightarrow P_1} = P_1 - P_2 =
+\begin{bmatrix}
+x_1 \\
+y_1 \\
+z_1 \\
+\end{bmatrix} -
+\begin{bmatrix}
+x_2 \\
+y_2 \\
+z_2 \\
+\end{bmatrix} =
+\begin{bmatrix}
+x_1 - x_2 \\
+y_1 - y_2 \\
+z_1 - z_2 \\
+\end{bmatrix}
+$$
+
+Important to understand that we're creating a vector that points from $P_2$ to $P_1$. \
+The subtraction is the same as any $\mathbb{R}^3$ subtraction.
+
+## [Center](https://github.com/search?q=repo%3ABardoBard%2FBardCore+path%3A**%2Fpoint3d.h+center&type=code)
+
+We can calculate the center of two points, this is done by adding the two points together and dividing by 2. \
+This is a pretty simple operation.
+
+$$
+P_{center} = \frac{P_1 + P_2}{2} =
+\begin{bmatrix}
+\frac{x_1 + x_2}{2} \\
+\frac{y_1 + y_2}{2} \\
+\frac{z_1 + z_2}{2} \\
+\end{bmatrix}
+$$
+
+## [Distance](https://github.com/search?q=repo%3ABardoBard%2FBardCore+path%3A**%2Fpoint3d.h+distance&type=code)
+
+We can calculate the distance between two points. \
+This might be useful for calculating the distance between two objects, or a whole lot of other things.
+
+$$
+d =
+\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2 + (z_1 - z_2)^2} \Rightarrow \lbrace P_1 \geq P_2 \rbrace
+$$
+
+Here $d$ is the distance between $P_1$ and $P_2$. \
+$P_1$ has to be greater than $P_2$, otherwise the distance is negative, which can make sense in some cases. Just keep it
+in mind while designing your application.
+
+Another optimization that can be done is to square the distance to avoid using the square root function.
+
+$$
+d^2 =
+(x_1 - x_2)^2 + (y_1 - y_2)^2 + (z_1 - z_2)^2 \Rightarrow \lbrace P_1 \geq P_2 \rbrace
+$$
+
+# Examples
+
+## [3D addition](#3d-addition)
+
+$$
+\vec{v}_1 + \vec{v}_2 = \vec{v}_3 \triangleq
+\begin{bmatrix}
+1 \\
+2 \\
+3 \\
+\end{bmatrix} +
+\begin{bmatrix}
+4 \\
+5 \\
+6 \\
+\end{bmatrix} =
+\begin{bmatrix}
+1 + 4 \\
+2 + 5 \\
+3 + 6 \\
+\end{bmatrix} =
+\begin{bmatrix}
+5 \\
+7 \\
+9 \\
+\end{bmatrix}
+$$
+
+## [3D subtraction](#3d-subtraction)
+
+$$
+\vec{v}_1 - \vec{v}_2 = \vec{v}_3 \triangleq
+\begin{bmatrix}
+1 \\
+2 \\
+3 \\
+\end{bmatrix} -
+\begin{bmatrix}
+4 \\
+5 \\
+6 \\
+\end{bmatrix} =
+\begin{bmatrix}
+1 - 4 \\
+2 - 5 \\
+3 - 6 \\
+\end{bmatrix} =
+\begin{bmatrix}
+-3 \\
+-3 \\
+-3 \\
+\end{bmatrix}
+$$
+
+## [3D multiplication](#3d-multiplication)
+
+$$
+\vec{v}_1 * n =
+\begin{bmatrix}
+1 \\
+2 \\
+3 \\
+\end{bmatrix} * 2 =
+\begin{bmatrix}
+1 * 2 \\
+2 * 2 \\
+3 * 2 \\
+\end{bmatrix} =
+\begin{bmatrix}
+2 \\
+4 \\
+6 \\
+\end{bmatrix}
+$$
+
+## [3D division](#3d-division)
+
+$$
+\frac{\vec{v}_1}{n} =
+\begin{bmatrix}
+1 \\
+2 \\
+3 \\
+\end{bmatrix} / 2 =
+\begin{bmatrix}
+\frac{1}{2} \\
+\frac{2}{2} \\
+\frac{3}{2} \\
+\end{bmatrix} =
+\begin{bmatrix}
+0.5 \\
+1 \\
+1.5 \\
+\end{bmatrix}
+$$
+
+## [Magnitude/Length](#magnitudelength)
+
+$$
+||\vec{v}|| = |\vec{v}| =
+\sqrt{1^2 + 2^2 + 3^2} =
+\sqrt{14} \approx 3.74165738677
+$$
+
+## [Normalization](#normalization)
+
+$$
+Norm
+\begin{bmatrix}
+1 \\
+2 \\
+3 \\
+\end{bmatrix}
+= \hat{v} =
+\frac{\vec{v}}{|\vec{v}|} =
+\frac{\vec{v}}{\sqrt{1^2 + 2^2 + 3^2}} =
+\begin{bmatrix}
+\frac{1}{\sqrt{14}} \\
+\frac{2}{\sqrt{14}} \\
+\frac{3}{\sqrt{14}} \\
+\end{bmatrix} \approx
+\begin{bmatrix}
+0.267261241912 \\
+0.534522483825 \\
+0.801783725737 \\
+\end{bmatrix}
+$$
+
+## [Dot product](#dot-product)
+
+$$
+\vec{v}_1 \cdot \vec{v}_2 = \vec{v}_3 =
+\begin{bmatrix}
+1 \\
+2 \\
+3 \\
+\end{bmatrix} \cdot
+\begin{bmatrix}
+4 \\
+5 \\
+6 \\
+\end{bmatrix} =
+1 * 4 + 2 * 5 + 3 * 6 =
+4 + 10 + 18 =
+32
+$$
+
+## [Cross product](#cross-product)
+
+$$
+\vec{v}_1 \times \vec{v}_2 = \vec{v}_3 =
+\begin{bmatrix}
+1 \\
+2 \\
+3 \\
+\end{bmatrix} \times
+\begin{bmatrix}
+4 \\
+5 \\
+6 \\
+\end{bmatrix} =
+\begin{bmatrix}
+2 * 6 - 3 * 5 \\
+3 * 4 - 1 * 6 \\
+1 * 5 - 2 * 4 \\
+\end{bmatrix} =
+\begin{bmatrix}
+12 - 15 \\
+12 - 6 \\
+5 - 8 \\
+\end{bmatrix} =
+\begin{bmatrix}
+-3 \\
+6 \\
+-3 \\
+\end{bmatrix}
+$$
