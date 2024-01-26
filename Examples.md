@@ -148,10 +148,10 @@ If you'd like to rotate/mirror a 3D object around an axis, you can use the quate
 constexpr bardcore::point3d p1(1, 2, 3);
 constexpr bardcore::vector3d v1(4, 5, 6);
 
-const bardcore::point3d rotated_point = bardcore::quaternion::rotate( p1, v1, 90.f );
+const bardcore::point3d rotated_point = bardcore::quaternion::rotate_degrees( p1, v1, 90.f );
 constexpr bardcore::point3d mirrored_point = bardcore::quaternion::mirror( p1, v1 );
 
-std::cout << "mirrored point: " << mirrored_point << std::endl; //or rotate 180
+std::cout << "mirrored point: " << mirrored_point << std::endl; //or rotate 180 degrees
 std::cout << "rotated point (90 degrees): " << rotated_point << std::endl;
 ```
 
